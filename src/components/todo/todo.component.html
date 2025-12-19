@@ -1,0 +1,84 @@
+<section class="todoapp">
+  <header class="header">
+    <h1>todos</h1>
+    <input
+      class="new-todo"
+      placeholder="What needs to be done?"
+      autofocus
+      [value]="newTodoTitle()"
+      (input)="newTodoTitle.set($any($event.target).value)"
+      (keydown)="onKeyDown($event)"
+    />
+  </header>
+
+  @if (hasTodos()) {
+    <section class="main">
+      <input
+        id="toggle-all"
+        class="toggle-all"
+        type="checkbox"
+        [checked]="allCompleted()"
+        (change)="onToggleAll()"
+        aria-label="Toggle all todos"
+      />
+      <label for="toggle-all">Mark all as complete</label>
+      <ul class="todo-list">
+        @for (todo of todos(); track todo.id) {
+          <app-todo-item
+            [todo]="todo"
+            (toggle)="onToggleTodo($event)"
+            (remove)="onRemoveTodo($event)"
+            (update)="onUpdateTodo($event.id, $event.title)"
+          />
+        }
+      </ul>
+    </section>
+
+    <footer class="footer">
+      <span class="todo-count">
+        <strong>{{ activeCount() }}</strong>
+        @if (activeCount() === 1) {
+          item
+        } @else {
+          items
+        }
+        left
+      </span>
+      <ul class="filters">
+        <li>
+          <a
+            [class.selected]="filter() === 'all'"
+            (click)="onSetFilter('all')"
+            href="#/"
+          >
+            All
+          </a>
+        </li>
+        <li>
+          <a
+            [class.selected]="filter() === 'active'"
+            (click)="onSetFilter('active')"
+            href="#/active"
+          >
+            Active
+          </a>
+        </li>
+        <li>
+          <a
+            [class.selected]="filter() === 'completed'"
+            (click)="onSetFilter('completed')"
+            href="#/completed"
+          >
+            Completed
+          </a>
+        </li>
+      </ul>
+      @if (completedCount() > 0) {
+        <button class="clear-completed" (click)="onClearCompleted()">
+          Clear completed
+        </button>
+      }
+    </footer>
+  }
+</section>
+

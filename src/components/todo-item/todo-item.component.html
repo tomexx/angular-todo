@@ -1,0 +1,29 @@
+<li [class.completed]="todo().completed" [class.editing]="editing()">
+  <div class="view">
+    <input
+      class="toggle"
+      type="checkbox"
+      [checked]="todo().completed"
+      (change)="onToggle()"
+      aria-label="Toggle todo"
+    />
+    <label (dblclick)="startEditing()">{{ todo().title }}</label>
+    <button
+      class="destroy"
+      (click)="onRemove()"
+      aria-label="Remove todo"
+    ></button>
+  </div>
+  @if (editing()) {
+    <input
+      class="edit"
+      type="text"
+      [value]="editTitle()"
+      (input)="editTitle.set($any($event.target).value)"
+      (blur)="saveEdit()"
+      (keydown)="onKeyDown($event)"
+      autofocus
+    />
+  }
+</li>
+
